@@ -77,23 +77,30 @@ Los puertos publicados usan loopback. Las variables configurables y el modo de d
 
 ### Capturas
 
-Las capturas definitivas de la aplicación se incorporarán cuando estén disponibles:
+Las cinco capturas incorporadas corresponden a Vue D09 y muestran un estado histórico anterior a D10. Su procedencia y límites figuran en el [inventario](docker-edition/docs/assets/screenshots/INVENTARIO.md).
 
-| Pantalla | Archivo previsto | Estado |
-|---|---|---|
-| Overview | `docs/assets/screenshots/d09-01-overview.png` | Pendiente de incorporación |
-| Import Replays | `docs/assets/screenshots/d09-02-import.png` | Pendiente de incorporación |
-| Processing | `docs/assets/screenshots/d09-03-processing.png` | Pendiente de incorporación |
-| System Status | `docs/assets/screenshots/d09-04-status.png` | Pendiente de incorporación |
-| Analytics | `docs/assets/screenshots/d09-05-analytics.png` | Pendiente de incorporación |
+![Vue D09: 01-overview](<docker-edition/docs/assets/screenshots/d09-01-overview.png>)
+*Overview D09: 2 partidas, 4 rondas, 1 mapa, 2 equipos y 6 composiciones válidas; tres ejecuciones Published.*
 
-No se crean enlaces a las imágenes hasta que esos archivos existan. Las capturas de Power BI y la demostración integral se reservan para D10.
+![Vue D09: 02-import](<docker-edition/docs/assets/screenshots/d09-02-import.png>)
+*Import Replays D09: selector y zona de arrastre vacíos; no acredita recepción ni detección de duplicados.*
+
+![Vue D09: 03-processing](<docker-edition/docs/assets/screenshots/d09-03-processing.png>)
+*Processing D09: cuatro replays con etapas completadas o publicadas; tres ejecuciones Published y versión Bronze más reciente 4. No muestra procesamiento D10 en curso.*
+
+![Vue D09: 04-status](<docker-edition/docs/assets/screenshots/d09-04-status.png>)
+*System Status D09: API Available, PostgreSQL available y última ejecución Published; no prueba la actividad de todos los contenedores.*
+
+![Vue D09: 05-analytics](<docker-edition/docs/assets/screenshots/d09-05-analytics.png>)
+*Analytics D09: instrucciones de conexión y cinco categorías del informe independiente; no es una captura de Power BI.*
+
+Las capturas Power BI D10 y del recorrido D10 no están disponibles en este paquete; el inventario detalla las evidencias ausentes.
 
 ## Resultados acreditados
 
 D05.1 validó Bronze con R01 y R02 y verificó recuperación de checkpoint entre sesiones. D06 contrastó siete tablas Silver con la referencia PySpark sobre esas grabaciones, sin diferencias observadas. D07 comparó 16 objetos Gold con las consultas de referencia, también sin diferencias en esa muestra. D08 publicó los objetos y cinco vistas PostgreSQL en una transacción y comprobó rollback y reinicio del coordinador.
 
-En D09, `d09_r04.rec` llegó a publicación PostgreSQL. Los indicadores pasaron de 2 partidas, 3 rondas, 1 mapa, 2 equipos y 4 composiciones válidas a 2 partidas, 4 rondas, 1 mapa, 2 equipos y 6 composiciones válidas. La API rechazó un nombre con traversal, un archivo vacío y una extensión incorrecta; identificó contenido duplicado. La revisión visual de las cinco páginas web fue reportada por el usuario; la evidencia visual se incorporará en D10. D10 sigue pendiente de demostración integral con Power BI; D11 documenta esta fase y no se declara cerrada.
+En D09, `d09_r04.rec` llegó a publicación PostgreSQL. Los indicadores pasaron de 2 partidas, 3 rondas, 1 mapa, 2 equipos y 4 composiciones válidas a 2 partidas, 4 rondas, 1 mapa, 2 equipos y 6 composiciones válidas. La API rechazó un nombre con traversal, un archivo vacío y una extensión incorrecta; identificó contenido duplicado. La revisión visual de las cinco páginas web fue reportada por el usuario y se incorporan cinco capturas históricas D09. D10 cuenta con una demostración integral comunicada, con los límites descritos en el protocolo; D11 documenta esta fase y no se declara cerrada.
 
 ## Documentación
 
@@ -107,4 +114,4 @@ En D09, `d09_r04.rec` llegó a publicación PostgreSQL. Los indicadores pasaron 
 
 ## Demostración integral comunicada
 
-El 2 de diciembre de 2026 se observó desde la interfaz web una carga que incrementó los indicadores de 2 a 3 partidas, 4 a 5 rondas, 1 a 2 mapas, 2 a 4 equipos y 6 a 8 composiciones válidas. Las cinco páginas Power BI se abrieron con datos reales mediante DirectQuery. El procesamiento integral observado fue de aproximadamente 5–6 minutos; no es un benchmark. La ausencia de refresco manual no se confirmó expresamente. Detalles y límites en [el protocolo](docker-edition/docs/PRUEBA_REPRODUCIBLE.md).
+El usuario comunicó que el 2 de diciembre de 2026 se observó desde la interfaz web una carga que incrementó los indicadores de 2 a 3 partidas, 4 a 5 rondas, 1 a 2 mapas, 2 a 4 equipos y 6 a 8 composiciones válidas. Las cinco páginas Power BI se abrieron con datos reales mediante DirectQuery. El procesamiento integral observado fue de aproximadamente 5–6 minutos; no es un benchmark. No se confirmó expresamente la ausencia de refresco manual ni la detección de duplicados desde el navegador en D10. La instalación limpia no se ha validado integralmente en otro equipo. Detalles y límites en [el protocolo](docker-edition/docs/PRUEBA_REPRODUCIBLE.md).

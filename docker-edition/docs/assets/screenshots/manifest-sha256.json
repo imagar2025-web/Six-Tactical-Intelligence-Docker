@@ -1,0 +1,32 @@
+[
+  {
+    "original": "image(20261202-101451).png",
+    "ruta": "docker-edition/docs/assets/screenshots/d09-01-overview.png",
+    "bytes": 119542,
+    "sha256": "7cba510b023424e09daad9438838bcef33039e0aa94bd0366f76d27a09041c8f"
+  },
+  {
+    "original": "image(20261202-101504).png",
+    "ruta": "docker-edition/docs/assets/screenshots/d09-02-import.png",
+    "bytes": 100833,
+    "sha256": "6bf76ec8d3f9014dc2a628182788c874859ff864859c17bb53fbd609463b26f9"
+  },
+  {
+    "original": "image(20261202-101513).png",
+    "ruta": "docker-edition/docs/assets/screenshots/d09-03-processing.png",
+    "bytes": 127442,
+    "sha256": "a638ae4509f4bc157c669b9b818058148b6882e5d64247bba42c473dd818b143"
+  },
+  {
+    "original": "image(20261202-101520).png",
+    "ruta": "docker-edition/docs/assets/screenshots/d09-05-analytics.png",
+    "bytes": 112861,
+    "sha256": "292cb0d2fbbe8ae818af7c5ec8c8f7caa3214cf8ca77a7f748c8be8b8451bb9b"
+  },
+  {
+    "original": "image(20261202-101526).png",
+    "ruta": "docker-edition/docs/assets/screenshots/d09-04-status.png",
+    "bytes": 97007,
+    "sha256": "5ccab4cd289b045552288e53fd37ef13cd82db4bc60c634811aae9852f513aae"
+  }
+]

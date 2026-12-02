@@ -37,9 +37,28 @@ En un entorno previamente inicializado, conservar los volúmenes y credenciales 
 
 Abrir `http://127.0.0.1:18080` y comprobar Overview, Import Replays, Processing y System Status. Las consultas de la SPA se repiten cada 15 segundos. En Power BI Desktop abrir `Six_Tactical_Intelligence_PowerBI/SixTactical.pbip` y conservar sus carpetas Report y SemanticModel. En la configuración de origen seleccionar autenticación de base de datos e introducir las credenciales locales para `localhost:15432`, base `six_tactical`. Revisar DirectQuery en las tablas y configurar la actualización de página, si está disponible en la versión instalada, cada 10 segundos. Comprobar que las cinco páginas muestran los datos publicados. Las opciones y permisos pueden variar según Power BI Desktop.
 
+Las siguientes referencias visuales son de Vue D09, anteriores a la demostración D10 comunicada:
+
+![Vue D09: 01-overview](<assets/screenshots/d09-01-overview.png>)
+*Overview D09: 2 partidas, 4 rondas, 1 mapa, 2 equipos y 6 composiciones válidas; tres ejecuciones Published.*
+
+![Vue D09: 04-status](<assets/screenshots/d09-04-status.png>)
+*System Status D09: API Available, PostgreSQL available y última ejecución Published; no prueba la actividad de todos los contenedores.*
+
+![Vue D09: 05-analytics](<assets/screenshots/d09-05-analytics.png>)
+*Analytics D09: instrucciones de conexión y cinco categorías del informe independiente; no es una captura de Power BI.*
+
 ## Ejecución
 
 Anotar los cinco indicadores y la última ejecución. En Import Replays cargar un REC válido propio cuyo SHA-256 no haya sido procesado. Seguir extracción, Bronze, Silver, Gold y publicación en Processing. Confirmar PUBLICADO y comparar Overview con el informe Power BI. La publicación es asíncrona; esperar al commit de PostgreSQL. Reintentar el mismo archivo y comprobar que la API informa `duplicate`, sin asumir que una copia con otro nombre sea un replay nuevo.
+
+![Vue D09: 02-import](<assets/screenshots/d09-02-import.png>)
+*Import Replays D09: selector y zona de arrastre vacíos; no acredita recepción ni detección de duplicados.*
+
+![Vue D09: 03-processing](<assets/screenshots/d09-03-processing.png>)
+*Processing D09: cuatro replays con etapas completadas o publicadas; tres ejecuciones Published y versión Bronze más reciente 4. No muestra procesamiento D10 en curso.*
+
+Las capturas del recorrido D10 y de Power BI no están disponibles; véase el [inventario](assets/screenshots/INVENTARIO.md). La demostración D10 fue comunicada por el usuario; no se confirmó expresamente la ausencia de refresco manual ni la detección de duplicados desde el navegador. Los pasos de esta guía son comprobaciones para repetir, no pruebas de que se hayan completado en D10.
 
 Para consultar el estado sin modificarlo:
 
