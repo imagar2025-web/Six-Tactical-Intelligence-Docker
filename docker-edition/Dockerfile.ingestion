@@ -1,0 +1,30 @@
+FROM golang:1.27.4-bookworm AS compilacion
+ARG COMMIT_PARSER=dec19fa786a4591b63cb44e12891a51461915557
+WORKDIR /fuente
+RUN git init . \
+ && git remote add origin https://github.com/Gipson62/r6-dissect.git \
+ && git fetch --no-tags origin "$COMMIT_PARSER" \
+ && test "$(git rev-parse FETCH_HEAD^{commit})" = "$COMMIT_PARSER" \
+ && git checkout --detach FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "$COMMIT_PARSER" \
+ && test "$(go list -m)" = github.com/redraskal/r6-dissect \
+ && test "$(awk '$1 == "go" {print $2}' go.mod)" = 1.26.0 \
+ && GOTOOLCHAIN=local go mod download \
+ && GOTOOLCHAIN=local go mod verify \
+ && mkdir -p /salida \
+ && CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=readonly -trimpath -o /salida/r6-dissect . \
+ && HASH=$(sha256sum /salida/r6-dissect | cut -d ' ' -f1) \
+ && GO_VERSION=$(go version | awk '{print $3}') \
+ && printf '{"commit_parser":"%s","sha256_parser":"%s","go_version":"%s","modulo":"github.com/redraskal/r6-dissect","fuente":"https://github.com/Gipson62/r6-dissect.git"}\n' "$COMMIT_PARSER" "$HASH" "$GO_VERSION" > /salida/metadatos.json
+
+FROM python:3.12.10-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/opt/six/academic
+WORKDIR /opt/six/servicio
+COPY ingestion/ /opt/six/servicio/
+COPY --from=compilacion /salida/ /opt/six/bin/
+RUN mkdir -p /opt/six/data/landing/rec /opt/six/data/landing/json /opt/six/data/ingesta/raw /opt/six/data/quarantine \
+ && chown -R 185:185 /opt/six/data \
+ && chmod 0555 /opt/six/bin/r6-dissect \
+ && chmod 0444 /opt/six/bin/metadatos.json
+USER 185:185
+CMD ["python", "servicio.py"]

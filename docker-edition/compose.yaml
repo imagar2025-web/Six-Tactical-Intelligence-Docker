@@ -1,0 +1,164 @@
+name: six-d05-prueba1
+x-spark: &spark
+  image: six-tactical-spark:4.1.0
+  build:
+    context: .
+    dockerfile: Dockerfile
+  volumes:
+    - datos:/opt/six/data
+    - ivy:/home/spark/.ivy2
+    - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+    - ./scripts:/opt/six/scripts:ro
+x-worker: &worker
+  <<: *spark
+  command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://master:7077", "--cores", "${SIX_WORKER_CORES:-2}", "--memory", "${SIX_WORKER_MEMORY:-2g}", "--webui-port", "8081"]
+  depends_on: [master]
+services:
+  master:
+    <<: *spark
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "127.0.0.1:${SIX_MASTER_PORT:-17178}:7077"
+      - "127.0.0.1:${SIX_MASTER_UI_PORT:-19180}:8080"
+  worker-1:
+    <<: *worker
+    ports: ["127.0.0.1:${SIX_WORKER_1_UI_PORT:-19181}:8081"]
+  worker-2:
+    <<: *worker
+    ports: ["127.0.0.1:${SIX_WORKER_2_UI_PORT:-19182}:8081"]
+  worker-3:
+    <<: *worker
+    profiles: [tercer-worker]
+    ports: ["127.0.0.1:${SIX_WORKER_3_UI_PORT:-9083}:8081"]
+  validacion:
+    <<: *spark
+    profiles: [validacion]
+    hostname: validacion
+    command: ["/opt/spark/bin/spark-submit", "--conf", "spark.driver.host=validacion", "/opt/six/scripts/validar_delta.py"]
+    depends_on: [master, worker-1, worker-2]
+  jupyter:
+    <<: *spark
+    image: six-tactical-jupyter:4.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile.jupyter
+    profiles: [desarrollo]
+    hostname: jupyter-six
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-}
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser", "--ServerApp.root_dir=/home/spark"]
+    ports:
+      - "127.0.0.1:${SIX_JUPYTER_PORT:-8988}:8888"
+      - "127.0.0.1:${SIX_APP_UI_PORT:-4140}:4040"
+    depends_on: [master]
+  ingestion:
+    image: six-tactical-ingestion:3.12.10
+    build:
+      context: .
+      dockerfile: Dockerfile.ingestion
+    user: "${SIX_INGEST_UID:-185}:${SIX_INGEST_GID:-185}"
+    environment:
+      INTERVALO_SONDEO: ${INTERVALO_SONDEO:-5}
+      ESPERA_ERROR: ${ESPERA_ERROR:-60}
+      MAX_INTENTOS: ${MAX_INTENTOS:-3}
+    volumes:
+      - datos:/opt/six/data
+      - ../R6-Tactical-Intelligence/src:/opt/six/academic/src:ro
+    restart: unless-stopped
+    stop_grace_period: 150s
+
+  bronze:
+    <<: *spark
+    hostname: bronze
+    restart: unless-stopped
+    environment:
+      INTERVALO_RECONCILIACION: ${INTERVALO_RECONCILIACION:-15}
+      FALLO_ENTRE_MERGE: ${FALLO_ENTRE_MERGE:-0}
+    volumes:
+      - datos:/opt/six/data
+      - ivy:/home/spark/.ivy2
+      - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ./streaming:/opt/six/streaming:ro
+    command: ["/opt/spark/bin/spark-submit", "--master", "spark://master:7077", "--deploy-mode", "client", "--conf", "spark.cores.max=1", "--conf", "spark.driver.host=bronze", "--py-files", "/opt/six/streaming/contrato.py", "/opt/six/streaming/bronze.py"]
+    depends_on: [master, worker-1, worker-2]
+    stop_grace_period: 120s
+
+  postgres:
+    image: postgres:17
+    environment: &credenciales
+      POSTGRES_DB: ${POSTGRES_DB:-six_tactical}
+      POSTGRES_USER: ${POSTGRES_USER:-six}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}
+    ports: ["127.0.0.1:${SIX_POSTGRES_PORT:-15432}:5432"]
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  coordinador:
+    <<: *spark
+    image: six-tactical-coordinador:d08
+    build:
+      context: .
+      dockerfile: Dockerfile.coordinador
+    hostname: coordinador
+    environment:
+      <<: *credenciales
+      SIX_DRIVER_HOST: coordinador
+    command: [python3, /opt/six/scripts/coordinador/servicio.py]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bronze:
+        condition: service_started
+    restart: unless-stopped
+    stop_grace_period: 180s
+
+  permisos-api:
+    image: postgres:17
+    environment:
+      <<: *credenciales
+      SIX_API_DB_PASSWORD: ${SIX_API_DB_PASSWORD:?Definir SIX_API_DB_PASSWORD en .env}
+    volumes:
+      - ./backend/permisos.sh:/permisos.sh:ro
+    entrypoint: ["sh", "/permisos.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend:
+    image: six-tactical-api:d09
+    build:
+      context: ./backend
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-six_tactical}
+      SIX_API_DB_USER: six_api
+      SIX_API_DB_PASSWORD: ${SIX_API_DB_PASSWORD:?Definir SIX_API_DB_PASSWORD en .env}
+      SIX_MAX_REC_BYTES: ${SIX_MAX_REC_BYTES:-104857600}
+      PYTHONPATH: /opt/six/ingestion
+    volumes:
+      - datos:/opt/six/data
+      - ./ingestion/cargar_rec.py:/opt/six/ingestion/cargar_rec.py:ro
+    ports: ["127.0.0.1:${SIX_API_PORT:-18000}:8000"]
+    depends_on:
+      permisos-api:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  frontend:
+    image: six-tactical-web:d09
+    build:
+      context: ./frontend
+    ports: ["127.0.0.1:${SIX_WEB_PORT:-18080}:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  datos:
+    external: true
+    name: six-d05-prueba1_datos
+  ivy:
+  postgres:

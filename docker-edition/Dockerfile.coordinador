@@ -1,0 +1,4 @@
+FROM six-tactical-spark:4.1.0
+USER root
+RUN pip install --no-cache-dir psycopg2-binary==2.9.10
+USER spark

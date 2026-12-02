@@ -1,0 +1,7 @@
+FROM six-tactical-spark:4.1.0
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3-pip \
+ && rm -rf /var/lib/apt/lists/* \
+ && python3 -m pip install --no-cache-dir --break-system-packages jupyterlab==4.3.8
+USER spark

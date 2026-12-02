@@ -1,0 +1,11 @@
+.env
+**/.env
+**/__pycache__/
+**/*.py[cod]
+**/node_modules/
+**/.pbi/
+**/.platform
+**/*.log
+**/*.rec
+**/*.pbix
+**/bin/
