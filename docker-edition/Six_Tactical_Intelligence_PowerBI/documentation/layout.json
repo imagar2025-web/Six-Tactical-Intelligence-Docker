@@ -1,0 +1,712 @@
+[
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0001",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 14,
+    "w": 850,
+    "h": 28
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0002",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 45,
+    "w": 940,
+    "h": 44
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0003",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 91,
+    "w": 1050,
+    "h": 28
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0004",
+    "type": "textbox",
+    "title": "",
+    "x": 1020,
+    "y": 18,
+    "w": 240,
+    "h": 26
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0005",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 768,
+    "w": 1220,
+    "h": 24
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0006",
+    "type": "card",
+    "title": "Matches",
+    "x": 28,
+    "y": 130,
+    "w": 235,
+    "h": 106
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0007",
+    "type": "card",
+    "title": "Rounds",
+    "x": 275,
+    "y": 130,
+    "w": 235,
+    "h": 106
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0008",
+    "type": "card",
+    "title": "Maps",
+    "x": 522,
+    "y": 130,
+    "w": 235,
+    "h": 106
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0009",
+    "type": "card",
+    "title": "Teams",
+    "x": 769,
+    "y": 130,
+    "w": 235,
+    "h": 106
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0010",
+    "type": "card",
+    "title": "Valid Compositions",
+    "x": 1016,
+    "y": 130,
+    "w": 235,
+    "h": 106
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0011",
+    "type": "clusteredBarChart",
+    "title": "DATA QUALITY COVERAGE BY MAP",
+    "x": 28,
+    "y": 254,
+    "w": 720,
+    "h": 320
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0012",
+    "type": "tableEx",
+    "title": "OBSERVED TEAM OUTCOMES",
+    "x": 766,
+    "y": 254,
+    "w": 486,
+    "h": 320
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0013",
+    "type": "textbox",
+    "title": "",
+    "x": 38,
+    "y": 594,
+    "w": 1180,
+    "h": 54
+  },
+  {
+    "page": "ExecutiveOverview",
+    "name": "v0014",
+    "type": "textbox",
+    "title": "",
+    "x": 38,
+    "y": 667,
+    "w": 1180,
+    "h": 38
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0015",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 14,
+    "w": 850,
+    "h": 28
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0016",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 45,
+    "w": 940,
+    "h": 44
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0017",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 91,
+    "w": 1050,
+    "h": 28
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0018",
+    "type": "textbox",
+    "title": "",
+    "x": 1020,
+    "y": 18,
+    "w": 240,
+    "h": 26
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0019",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 768,
+    "w": 1220,
+    "h": 24
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0020",
+    "type": "slicer",
+    "title": "Side",
+    "x": 28,
+    "y": 130,
+    "w": 220,
+    "h": 74
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0021",
+    "type": "slicer",
+    "title": "Operator",
+    "x": 266,
+    "y": 130,
+    "w": 360,
+    "h": 74
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0022",
+    "type": "card",
+    "title": "Observations",
+    "x": 646,
+    "y": 130,
+    "w": 190,
+    "h": 106
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0023",
+    "type": "card",
+    "title": "Valid Win Rate",
+    "x": 854,
+    "y": 130,
+    "w": 190,
+    "h": 106
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0024",
+    "type": "card",
+    "title": "Excluded",
+    "x": 1062,
+    "y": 130,
+    "w": 190,
+    "h": 106
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0025",
+    "type": "clusteredBarChart",
+    "title": "PICK RATE · ONE OPERATOR PER BAR",
+    "x": 28,
+    "y": 254,
+    "w": 600,
+    "h": 236
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0026",
+    "type": "clusteredBarChart",
+    "title": "WIN RATE · VALID OBSERVATIONS",
+    "x": 646,
+    "y": 254,
+    "w": 606,
+    "h": 236
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0027",
+    "type": "tableEx",
+    "title": "OPERATOR DETAIL",
+    "x": 28,
+    "y": 508,
+    "w": 1224,
+    "h": 206
+  },
+  {
+    "page": "OperatorPerformance",
+    "name": "v0028",
+    "type": "textbox",
+    "title": "",
+    "x": 36,
+    "y": 726,
+    "w": 1200,
+    "h": 32
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0029",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 14,
+    "w": 850,
+    "h": 28
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0030",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 45,
+    "w": 940,
+    "h": 44
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0031",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 91,
+    "w": 1050,
+    "h": 28
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0032",
+    "type": "textbox",
+    "title": "",
+    "x": 1020,
+    "y": 18,
+    "w": 240,
+    "h": 26
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0033",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 768,
+    "w": 1220,
+    "h": 24
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0034",
+    "type": "slicer",
+    "title": "Side",
+    "x": 28,
+    "y": 130,
+    "w": 200,
+    "h": 74
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0035",
+    "type": "slicer",
+    "title": "Map",
+    "x": 246,
+    "y": 130,
+    "w": 300,
+    "h": 74
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0036",
+    "type": "slicer",
+    "title": "Site",
+    "x": 564,
+    "y": 130,
+    "w": 400,
+    "h": 74
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0037",
+    "type": "card",
+    "title": "Valid Win Rate",
+    "x": 982,
+    "y": 130,
+    "w": 270,
+    "h": 106
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0038",
+    "type": "card",
+    "title": "Observations",
+    "x": 28,
+    "y": 254,
+    "w": 294,
+    "h": 106
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0039",
+    "type": "card",
+    "title": "Wins",
+    "x": 338,
+    "y": 254,
+    "w": 294,
+    "h": 106
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0040",
+    "type": "card",
+    "title": "Losses",
+    "x": 648,
+    "y": 254,
+    "w": 294,
+    "h": 106
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0041",
+    "type": "card",
+    "title": "Unknown Outcomes",
+    "x": 958,
+    "y": 254,
+    "w": 294,
+    "h": 106
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0042",
+    "type": "tableEx",
+    "title": "LINEUP PERFORMANCE · JSON ARRAYS PRESERVE OPERATOR ORDER",
+    "x": 28,
+    "y": 378,
+    "w": 1224,
+    "h": 332
+  },
+  {
+    "page": "TeamCompositions",
+    "name": "v0043",
+    "type": "textbox",
+    "title": "",
+    "x": 36,
+    "y": 724,
+    "w": 1200,
+    "h": 34
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0044",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 14,
+    "w": 850,
+    "h": 28
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0045",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 45,
+    "w": 940,
+    "h": 44
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0046",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 91,
+    "w": 1050,
+    "h": 28
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0047",
+    "type": "textbox",
+    "title": "",
+    "x": 1020,
+    "y": 18,
+    "w": 240,
+    "h": 26
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0048",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 768,
+    "w": 1220,
+    "h": 24
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0049",
+    "type": "slicer",
+    "title": "Map",
+    "x": 28,
+    "y": 130,
+    "w": 300,
+    "h": 74
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0050",
+    "type": "slicer",
+    "title": "Map",
+    "x": 346,
+    "y": 130,
+    "w": 300,
+    "h": 74
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0051",
+    "type": "slicer",
+    "title": "Site",
+    "x": 664,
+    "y": 130,
+    "w": 360,
+    "h": 74
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0052",
+    "type": "card",
+    "title": "Quality Incidents",
+    "x": 1042,
+    "y": 130,
+    "w": 210,
+    "h": 106
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0053",
+    "type": "clusteredBarChart",
+    "title": "PHYSICAL ROUNDS & ELIGIBILITY",
+    "x": 28,
+    "y": 254,
+    "w": 600,
+    "h": 256
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0054",
+    "type": "clusteredBarChart",
+    "title": "SITE COVERAGE · COMPOSITION OBSERVATIONS",
+    "x": 646,
+    "y": 254,
+    "w": 606,
+    "h": 256
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0055",
+    "type": "tableEx",
+    "title": "MAP QUALITY",
+    "x": 28,
+    "y": 528,
+    "w": 600,
+    "h": 184
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0056",
+    "type": "tableEx",
+    "title": "SITE OUTCOMES",
+    "x": 646,
+    "y": 528,
+    "w": 606,
+    "h": 184
+  },
+  {
+    "page": "MapsSites",
+    "name": "v0057",
+    "type": "textbox",
+    "title": "",
+    "x": 36,
+    "y": 724,
+    "w": 1200,
+    "h": 32
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0058",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 14,
+    "w": 850,
+    "h": 28
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0059",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 45,
+    "w": 940,
+    "h": 44
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0060",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 91,
+    "w": 1050,
+    "h": 28
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0061",
+    "type": "textbox",
+    "title": "",
+    "x": 1020,
+    "y": 18,
+    "w": 240,
+    "h": 26
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0062",
+    "type": "textbox",
+    "title": "",
+    "x": 28,
+    "y": 768,
+    "w": 1220,
+    "h": 24
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0063",
+    "type": "slicer",
+    "title": "Team",
+    "x": 28,
+    "y": 130,
+    "w": 350,
+    "h": 74
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0064",
+    "type": "slicer",
+    "title": "Side",
+    "x": 396,
+    "y": 130,
+    "w": 220,
+    "h": 74
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0065",
+    "type": "card",
+    "title": "Observations",
+    "x": 634,
+    "y": 130,
+    "w": 194,
+    "h": 106
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0066",
+    "type": "card",
+    "title": "Valid Win Rate",
+    "x": 846,
+    "y": 130,
+    "w": 194,
+    "h": 106
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0067",
+    "type": "card",
+    "title": "Excluded",
+    "x": 1058,
+    "y": 130,
+    "w": 194,
+    "h": 106
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0068",
+    "type": "clusteredBarChart",
+    "title": "VALID OUTCOMES BY TEAM",
+    "x": 28,
+    "y": 254,
+    "w": 600,
+    "h": 250
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0069",
+    "type": "clusteredBarChart",
+    "title": "WIN RATE BY TEAM & SIDE",
+    "x": 646,
+    "y": 254,
+    "w": 606,
+    "h": 250
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0070",
+    "type": "tableEx",
+    "title": "TEAM PERFORMANCE DETAIL",
+    "x": 28,
+    "y": 522,
+    "w": 1224,
+    "h": 190
+  },
+  {
+    "page": "TeamPerformance",
+    "name": "v0071",
+    "type": "textbox",
+    "title": "",
+    "x": 36,
+    "y": 724,
+    "w": 1200,
+    "h": 32
+  }
+]

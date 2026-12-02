@@ -1,0 +1,157 @@
+{
+  "Overview": {
+    "Overview Total Matches": {
+      "dax": "MAX(Overview[Matches])",
+      "format": "#,0",
+      "description": "Total Matches"
+    },
+    "Overview Total Rounds": {
+      "dax": "MAX(Overview[Rounds])",
+      "format": "#,0",
+      "description": "Total Rounds"
+    },
+    "Overview Total Maps": {
+      "dax": "MAX(Overview[Maps])",
+      "format": "#,0",
+      "description": "Total Maps"
+    },
+    "Overview Total Teams": {
+      "dax": "MAX(Overview[Teams])",
+      "format": "#,0",
+      "description": "Total Teams"
+    },
+    "Overview Total Valid Compositions": {
+      "dax": "MAX(Overview[Valid Compositions])",
+      "format": "#,0",
+      "description": "Total Valid Compositions"
+    }
+  },
+  "Map Coverage": {
+    "Coverage Total Rounds": {
+      "dax": "SUM('Map Coverage'[Rounds])",
+      "format": "#,0",
+      "description": "Total Rounds"
+    },
+    "Coverage Total Result Eligible": {
+      "dax": "SUM('Map Coverage'[Result Eligible])",
+      "format": "#,0",
+      "description": "Total Result Eligible"
+    },
+    "Coverage Total Composition Eligible": {
+      "dax": "SUM('Map Coverage'[Composition Eligible])",
+      "format": "#,0",
+      "description": "Total Composition Eligible"
+    },
+    "Coverage Total Map Site Eligible": {
+      "dax": "SUM('Map Coverage'[Map Site Eligible])",
+      "format": "#,0",
+      "description": "Total Map Site Eligible"
+    },
+    "Coverage Total Incidents": {
+      "dax": "SUM('Map Coverage'[Incidents])",
+      "format": "#,0",
+      "description": "Total Incidents"
+    },
+    "Coverage Result Coverage": {
+      "dax": "DIVIDE([Coverage Total Result Eligible], [Coverage Total Rounds])",
+      "format": "0.0%",
+      "description": "Eligible rounds / physical rounds. Blank when the denominator is zero."
+    },
+    "Coverage Composition Coverage": {
+      "dax": "DIVIDE([Coverage Total Composition Eligible], [Coverage Total Rounds])",
+      "format": "0.0%",
+      "description": "Eligible rounds / physical rounds. Blank when the denominator is zero."
+    },
+    "Coverage Map Site Coverage": {
+      "dax": "DIVIDE([Coverage Total Map Site Eligible], [Coverage Total Rounds])",
+      "format": "0.0%",
+      "description": "Eligible rounds / physical rounds. Blank when the denominator is zero."
+    }
+  },
+  "Compositions": {
+    "Composition Total Observations": {
+      "dax": "SUM(Compositions[Observations])",
+      "format": "#,0",
+      "description": "Total Observations"
+    },
+    "Composition Total Wins": {
+      "dax": "SUM(Compositions[Wins])",
+      "format": "#,0",
+      "description": "Total Wins"
+    },
+    "Composition Total Losses": {
+      "dax": "SUM(Compositions[Losses])",
+      "format": "#,0",
+      "description": "Total Losses"
+    },
+    "Composition Total Excluded": {
+      "dax": "[Composition Total Observations] - [Composition Total Wins] - [Composition Total Losses]",
+      "format": "#,0",
+      "description": "Total Excluded"
+    },
+    "Composition Win Rate": {
+      "dax": "DIVIDE([Composition Total Wins], [Composition Total Wins] + [Composition Total Losses])",
+      "format": "0.0%",
+      "description": "Wins / (wins + losses); excludes unknown outcomes. Never averages row rates."
+    }
+  },
+  "Operators": {
+    "Operator Total Observations": {
+      "dax": "SUM(Operators[Observations])",
+      "format": "#,0",
+      "description": "Total Observations"
+    },
+    "Operator Total Wins": {
+      "dax": "SUM(Operators[Wins])",
+      "format": "#,0",
+      "description": "Total Wins"
+    },
+    "Operator Total Losses": {
+      "dax": "SUM(Operators[Losses])",
+      "format": "#,0",
+      "description": "Total Losses"
+    },
+    "Operator Total Excluded": {
+      "dax": "SUM(Operators[Excluded])",
+      "format": "#,0",
+      "description": "Total Excluded"
+    },
+    "Operator Win Rate": {
+      "dax": "DIVIDE([Operator Total Wins], [Operator Total Wins] + [Operator Total Losses])",
+      "format": "0.0%",
+      "description": "Wins / (wins + losses); excludes unknown outcomes. Never averages row rates."
+    },
+    "Operator Pick Rate": {
+      "dax": "IF(HASONEVALUE(Operators[Operator ID]), DIVIDE(SUM(Operators[Selections]), SUMX(VALUES(Operators[Side]), CALCULATE(MAX(Operators[Opportunities])))))",
+      "format": "0.0%",
+      "description": "One operator only. Opportunities are repeated per operator: use MAX per side, then sum across sides. Multi-operator totals are blank."
+    }
+  },
+  "Teams": {
+    "Team Total Observations": {
+      "dax": "SUM(Teams[Observations])",
+      "format": "#,0",
+      "description": "Total Observations"
+    },
+    "Team Total Wins": {
+      "dax": "SUM(Teams[Wins])",
+      "format": "#,0",
+      "description": "Total Wins"
+    },
+    "Team Total Losses": {
+      "dax": "SUM(Teams[Losses])",
+      "format": "#,0",
+      "description": "Total Losses"
+    },
+    "Team Total Excluded": {
+      "dax": "SUM(Teams[Excluded])",
+      "format": "#,0",
+      "description": "Total Excluded"
+    },
+    "Team Win Rate": {
+      "dax": "DIVIDE([Team Total Wins], [Team Total Wins] + [Team Total Losses])",
+      "format": "0.0%",
+      "description": "Wins / (wins + losses); excludes unknown outcomes. Never averages row rates."
+    }
+  }
+}

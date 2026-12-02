@@ -1,0 +1,77 @@
+table Overview
+	lineageTag: d15d5a83-8625-5f1c-8efd-c13f8d779ae2
+
+	/// Total Matches
+	measure 'Overview Total Matches' = MAX(Overview[Matches])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 8f92da58-4871-46b1-ba60-0d623734198b
+
+	/// Total Rounds
+	measure 'Overview Total Rounds' = MAX(Overview[Rounds])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: a7f7b084-a2f2-43d7-9535-8a85c618013c
+
+	/// Total Maps
+	measure 'Overview Total Maps' = MAX(Overview[Maps])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: a617f64f-8c87-497b-b7ae-2ae994a7a0a0
+
+	/// Total Teams
+	measure 'Overview Total Teams' = MAX(Overview[Teams])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 99ea122c-2c3b-4f47-ac98-1d7703ae8bb1
+
+	/// Total Valid Compositions
+	measure 'Overview Total Valid Compositions' = MAX(Overview[Valid Compositions])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: efd2df2d-ce51-4735-8083-ebe706847711
+
+	column Matches
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f616aef-b081-4423-81ee-98d887f2aeb9
+		summarizeBy: none
+		sourceColumn: partidas
+
+	column Rounds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5254bb52-8751-49e9-b17c-f620d95cc097
+		summarizeBy: none
+		sourceColumn: rondas
+
+	column Maps
+		dataType: int64
+		formatString: #,0
+		lineageTag: fbf092e7-2fed-4b21-bc5e-5963d8db86c9
+		summarizeBy: none
+		sourceColumn: mapas
+
+	column Teams
+		dataType: int64
+		formatString: #,0
+		lineageTag: ca163ef2-c369-4dc6-8785-1000b1cb5be3
+		summarizeBy: none
+		sourceColumn: equipos
+
+	column 'Valid Compositions'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2d1b0abd-8c13-4ce8-b65c-16255dce17d7
+		summarizeBy: none
+		sourceColumn: composiciones_validas
+
+	partition Overview = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:15432", "six_tactical", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT partidas,rondas,mapas,equipos,composiciones_validas FROM bi.dashboard_01", null, [EnableFolding=true])
+				in
+				    Data
+

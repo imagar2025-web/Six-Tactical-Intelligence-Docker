@@ -1,0 +1,55 @@
+{
+  "repository": "imagar2025-web/Six_Tactical_Intelligence_DP-750",
+  "commit": "77a7ebd96d1cc446feaf387ec2830a1d3932019c",
+  "source_files": [
+    {
+      "path": "docker-edition/docs/d08/esquema_postgres.json",
+      "blob_sha": "b00ec3b249ff3e42c387e9e9b1ff74242e4ec95c",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/docs/d08/esquema_postgres.json"
+    },
+    {
+      "path": "docker-edition/docs/d08/TECNICA.md",
+      "blob_sha": "de9f8b792899eb8f6cbd20b4e127b19dd0f0f512",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/docs/d08/TECNICA.md"
+    },
+    {
+      "path": "docker-edition/scripts/postgres/consulta_01.sql",
+      "blob_sha": "0875a500ac62a6cf56c312d8c6438dd5beab5cca",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/postgres/consulta_01.sql"
+    },
+    {
+      "path": "docker-edition/scripts/postgres/consulta_02.sql",
+      "blob_sha": "85a0e79592db506029ad604cb30ff68952ef3927",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/postgres/consulta_02.sql"
+    },
+    {
+      "path": "docker-edition/scripts/postgres/consulta_03.sql",
+      "blob_sha": "cc00d5598ae39a67a27f26513f52ee848a15ae0c",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/postgres/consulta_03.sql"
+    },
+    {
+      "path": "docker-edition/scripts/postgres/consulta_04.sql",
+      "blob_sha": "e8b2e32bd9727f03f80216b4cedbe34f858a0d6a",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/postgres/consulta_04.sql"
+    },
+    {
+      "path": "docker-edition/scripts/postgres/consulta_05.sql",
+      "blob_sha": "bbec6cd62f7a504a696d97da31bb962c6be6bb31",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/postgres/consulta_05.sql"
+    },
+    {
+      "path": "docker-edition/scripts/gold/consultas/mart_operadores.sql",
+      "blob_sha": "debe30f0234f0ff7b9acfe92e5efe7f1da310c6b",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/gold/consultas/mart_operadores.sql"
+    },
+    {
+      "path": "docker-edition/scripts/coordinador/servicio.py",
+      "blob_sha": "a9e6be4bd9a0f028b53fe0a62dd41905a859ac1c",
+      "url": "https://github.com/imagar2025-web/Six_Tactical_Intelligence_DP-750/blob/77a7ebd/docker-edition/scripts/coordinador/servicio.py"
+    }
+  ],
+  "data_included": false,
+  "credentials_included": false,
+  "live_database_inspected": false,
+  "desktop_validated": false
+}

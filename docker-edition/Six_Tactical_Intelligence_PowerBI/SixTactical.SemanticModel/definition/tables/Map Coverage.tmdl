@@ -1,0 +1,108 @@
+table 'Map Coverage'
+	lineageTag: 9e516e1b-5347-5e08-b1e9-2083babb66bd
+
+	/// Total Rounds
+	measure 'Coverage Total Rounds' = SUM('Map Coverage'[Rounds])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 2a7b7744-2d70-4387-aaf8-38bfbdaaa5a9
+
+	/// Total Result Eligible
+	measure 'Coverage Total Result Eligible' = SUM('Map Coverage'[Result Eligible])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: d539f3e8-8600-462d-8328-3499fa7f1c7f
+
+	/// Total Composition Eligible
+	measure 'Coverage Total Composition Eligible' = SUM('Map Coverage'[Composition Eligible])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 8c1e4f56-253b-438e-ae3e-ac7b831dd261
+
+	/// Total Map Site Eligible
+	measure 'Coverage Total Map Site Eligible' = SUM('Map Coverage'[Map Site Eligible])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 74ae9997-2bb8-49a2-8a95-322c42f67513
+
+	/// Total Incidents
+	measure 'Coverage Total Incidents' = SUM('Map Coverage'[Incidents])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 081b9fe2-4848-4555-9957-e6fb4ef21fc1
+
+	/// Eligible rounds / physical rounds. Blank when the denominator is zero.
+	measure 'Coverage Result Coverage' = DIVIDE([Coverage Total Result Eligible], [Coverage Total Rounds])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: 1883502f-295b-46c7-8c42-bb0a194d217b
+
+	/// Eligible rounds / physical rounds. Blank when the denominator is zero.
+	measure 'Coverage Composition Coverage' = DIVIDE([Coverage Total Composition Eligible], [Coverage Total Rounds])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: 392ed406-97d6-415a-a468-f74ec9048716
+
+	/// Eligible rounds / physical rounds. Blank when the denominator is zero.
+	measure 'Coverage Map Site Coverage' = DIVIDE([Coverage Total Map Site Eligible], [Coverage Total Rounds])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: 742928da-bf5d-477a-b10d-ed9e4a60dda5
+
+	column 'Map ID'
+		dataType: string
+		isHidden
+		lineageTag: fded5f00-1cfa-497d-8c51-1f4dfbd1d3f7
+		summarizeBy: none
+		sourceColumn: mapa_id
+
+	column Map
+		dataType: string
+		lineageTag: 2a9d16c0-bd69-4b60-a791-738dbd506319
+		summarizeBy: none
+		sourceColumn: mapa
+
+	column Rounds
+		dataType: int64
+		formatString: #,0
+		lineageTag: f3c71f45-53a9-4b95-9411-b3950e2d7f69
+		summarizeBy: none
+		sourceColumn: rondas
+
+	column 'Result Eligible'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4965bd26-6120-49bd-a55a-549c89e999d4
+		summarizeBy: none
+		sourceColumn: aptas_resultados
+
+	column 'Composition Eligible'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f8b4139-34fc-4156-9174-adab6978bb72
+		summarizeBy: none
+		sourceColumn: aptas_composiciones
+
+	column 'Map Site Eligible'
+		dataType: int64
+		formatString: #,0
+		lineageTag: a920bfd1-25a0-4877-adaf-49c03211044a
+		summarizeBy: none
+		sourceColumn: aptas_mapa_zona
+
+	column Incidents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8c72e7cd-4327-4c1c-90bd-fe92f146b703
+		summarizeBy: none
+		sourceColumn: incidencias
+
+	partition 'Map Coverage' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:15432", "six_tactical", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT mapa_id,mapa,rondas,aptas_resultados,aptas_composiciones,aptas_mapa_zona,incidencias FROM bi.dashboard_02", null, [EnableFolding=true])
+				in
+				    Data
+

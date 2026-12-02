@@ -1,0 +1,330 @@
+[
+  {
+    "table": "Overview",
+    "column": "Matches",
+    "source_view": "bi.dashboard_01",
+    "source_column": "partidas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Overview",
+    "column": "Rounds",
+    "source_view": "bi.dashboard_01",
+    "source_column": "rondas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Overview",
+    "column": "Maps",
+    "source_view": "bi.dashboard_01",
+    "source_column": "mapas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Overview",
+    "column": "Teams",
+    "source_view": "bi.dashboard_01",
+    "source_column": "equipos",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Overview",
+    "column": "Valid Compositions",
+    "source_view": "bi.dashboard_01",
+    "source_column": "composiciones_validas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Map ID",
+    "source_view": "bi.dashboard_02",
+    "source_column": "mapa_id",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Map",
+    "source_view": "bi.dashboard_02",
+    "source_column": "mapa",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Rounds",
+    "source_view": "bi.dashboard_02",
+    "source_column": "rondas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Result Eligible",
+    "source_view": "bi.dashboard_02",
+    "source_column": "aptas_resultados",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Composition Eligible",
+    "source_view": "bi.dashboard_02",
+    "source_column": "aptas_composiciones",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Map Site Eligible",
+    "source_view": "bi.dashboard_02",
+    "source_column": "aptas_mapa_zona",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Map Coverage",
+    "column": "Incidents",
+    "source_view": "bi.dashboard_02",
+    "source_column": "incidencias",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Side",
+    "source_view": "bi.dashboard_03",
+    "source_column": "lado",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Map ID",
+    "source_view": "bi.dashboard_03",
+    "source_column": "mapa_id",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Map",
+    "source_view": "bi.dashboard_03",
+    "source_column": "mapa",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Site",
+    "source_view": "bi.dashboard_03",
+    "source_column": "site",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Operator IDs",
+    "source_view": "bi.dashboard_03",
+    "source_column": "operadores",
+    "tmdl_type": "string",
+    "transformation": "JSONB cast to text"
+  },
+  {
+    "table": "Compositions",
+    "column": "Observations",
+    "source_view": "bi.dashboard_03",
+    "source_column": "observaciones",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Wins",
+    "source_view": "bi.dashboard_03",
+    "source_column": "victorias",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Losses",
+    "source_view": "bi.dashboard_03",
+    "source_column": "derrotas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Source Win Rate",
+    "source_view": "bi.dashboard_03",
+    "source_column": "win_rate",
+    "tmdl_type": "double",
+    "transformation": "none"
+  },
+  {
+    "table": "Compositions",
+    "column": "Operators",
+    "source_view": "bi.dashboard_03",
+    "source_column": "nombres_operadores",
+    "tmdl_type": "string",
+    "transformation": "JSONB cast to text"
+  },
+  {
+    "table": "Operators",
+    "column": "Operator ID",
+    "source_view": "bi.dashboard_04",
+    "source_column": "operador_id",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Operator",
+    "source_view": "bi.dashboard_04",
+    "source_column": "operador",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Side",
+    "source_view": "bi.dashboard_04",
+    "source_column": "lado",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Observations",
+    "source_view": "bi.dashboard_04",
+    "source_column": "observaciones",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Valid Observations",
+    "source_view": "bi.dashboard_04",
+    "source_column": "observaciones_validas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Wins",
+    "source_view": "bi.dashboard_04",
+    "source_column": "victorias",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Losses",
+    "source_view": "bi.dashboard_04",
+    "source_column": "derrotas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Excluded",
+    "source_view": "bi.dashboard_04",
+    "source_column": "excluidas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Source Win Rate",
+    "source_view": "bi.dashboard_04",
+    "source_column": "win_rate",
+    "tmdl_type": "double",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Opportunities",
+    "source_view": "bi.dashboard_04",
+    "source_column": "oportunidades",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Selections",
+    "source_view": "bi.dashboard_04",
+    "source_column": "selecciones",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Operators",
+    "column": "Source Pick Rate",
+    "source_view": "bi.dashboard_04",
+    "source_column": "pick_rate",
+    "tmdl_type": "double",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Team",
+    "source_view": "bi.dashboard_05",
+    "source_column": "equipo",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Side",
+    "source_view": "bi.dashboard_05",
+    "source_column": "lado",
+    "tmdl_type": "string",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Observations",
+    "source_view": "bi.dashboard_05",
+    "source_column": "observaciones",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Wins",
+    "source_view": "bi.dashboard_05",
+    "source_column": "victorias",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Losses",
+    "source_view": "bi.dashboard_05",
+    "source_column": "derrotas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Excluded",
+    "source_view": "bi.dashboard_05",
+    "source_column": "excluidas",
+    "tmdl_type": "int64",
+    "transformation": "none"
+  },
+  {
+    "table": "Teams",
+    "column": "Source Win Rate",
+    "source_view": "bi.dashboard_05",
+    "source_column": "win_rate",
+    "tmdl_type": "double",
+    "transformation": "none"
+  }
+]

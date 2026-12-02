@@ -1,0 +1,132 @@
+table Operators
+	lineageTag: 3eb99561-275a-5e17-8dbd-76c44c1eb939
+
+	/// Total Observations
+	measure 'Operator Total Observations' = SUM(Operators[Observations])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 302ba496-91fc-4f5e-b3a0-d7ed96139992
+
+	/// Total Wins
+	measure 'Operator Total Wins' = SUM(Operators[Wins])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: d1e514cf-c79e-4ee1-8c31-8cdfd7e6e8d3
+
+	/// Total Losses
+	measure 'Operator Total Losses' = SUM(Operators[Losses])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 2d66df88-2f29-4321-975b-eb2e59b8cc3c
+
+	/// Total Excluded
+	measure 'Operator Total Excluded' = SUM(Operators[Excluded])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 15d7b192-002b-40f1-a1cc-dc41b32365a1
+
+	/// Wins / (wins + losses); excludes unknown outcomes. Never averages row rates.
+	measure 'Operator Win Rate' = DIVIDE([Operator Total Wins], [Operator Total Wins] + [Operator Total Losses])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: d80389e1-fc39-4915-9cff-e849fbdf5e43
+
+	/// One operator only. Opportunities are repeated per operator: use MAX per side, then sum across sides. Multi-operator totals are blank.
+	measure 'Operator Pick Rate' = IF(HASONEVALUE(Operators[Operator ID]), DIVIDE(SUM(Operators[Selections]), SUMX(VALUES(Operators[Side]), CALCULATE(MAX(Operators[Opportunities])))))
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: fccdea01-2225-4f7a-810f-ec78ca311a6f
+
+	column 'Operator ID'
+		dataType: string
+		isHidden
+		lineageTag: 6edee40a-6db7-4c95-bab5-b87b93202c46
+		summarizeBy: none
+		sourceColumn: operador_id
+
+	column Operator
+		dataType: string
+		lineageTag: c6ce57f1-6baa-43b6-b7ee-5d56f12d2cfc
+		summarizeBy: none
+		sourceColumn: operador
+
+	column Side
+		dataType: string
+		lineageTag: b2b798e9-a486-4077-9c52-771071282f9a
+		summarizeBy: none
+		sourceColumn: lado
+
+	column Observations
+		dataType: int64
+		formatString: #,0
+		lineageTag: 35d5dfcd-2af9-424e-a161-2a130924531f
+		summarizeBy: none
+		sourceColumn: observaciones
+
+	column 'Valid Observations'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d02aed89-f44b-4602-a144-c02c734bf784
+		summarizeBy: none
+		sourceColumn: observaciones_validas
+
+	column Wins
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ebc8716-9ddb-4354-8417-ab78f807e1d2
+		summarizeBy: none
+		sourceColumn: victorias
+
+	column Losses
+		dataType: int64
+		formatString: #,0
+		lineageTag: 832555b3-4f6e-44ff-a673-796e91fc22f2
+		summarizeBy: none
+		sourceColumn: derrotas
+
+	column Excluded
+		dataType: int64
+		formatString: #,0
+		lineageTag: afb758d0-0101-4ebe-86f2-d2f0d0c8773b
+		summarizeBy: none
+		sourceColumn: excluidas
+
+	column 'Source Win Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: b741b0c4-b09d-447e-aaa6-a3951d8225a4
+		summarizeBy: none
+		sourceColumn: win_rate
+
+	column Opportunities
+		dataType: int64
+		formatString: #,0
+		lineageTag: 89a1db98-a07f-4153-8dfb-217b0984bc8b
+		summarizeBy: none
+		sourceColumn: oportunidades
+
+	column Selections
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a696528-544b-43bc-a60d-3e4e0e0fd87b
+		summarizeBy: none
+		sourceColumn: selecciones
+
+	column 'Source Pick Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: d97eb8e0-74f1-43ea-a39d-8a8ed2bb0a53
+		summarizeBy: none
+		sourceColumn: pick_rate
+
+	partition Operators = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:15432", "six_tactical", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT operador_id,operador,lado,observaciones,observaciones_validas,victorias,derrotas,excluidas,win_rate,oportunidades,selecciones,pick_rate FROM bi.dashboard_04", null, [EnableFolding=true])
+				in
+				    Data
+

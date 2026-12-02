@@ -1,0 +1,788 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "overview.overview_total_matches": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Overview",
+			          "ConceptualProperty": "Overview Total Matches"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Matches": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "overview.overview_total_rounds": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Overview",
+			          "ConceptualProperty": "Overview Total Rounds"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Rounds": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "overview.overview_total_maps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Overview",
+			          "ConceptualProperty": "Overview Total Maps"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Maps": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "overview.overview_total_teams": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Overview",
+			          "ConceptualProperty": "Overview Total Teams"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Teams": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "overview.overview_total_valid_compositions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Overview",
+			          "ConceptualProperty": "Overview Total Valid Compositions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Valid Compositions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.map": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Map"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Map": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_result_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Result Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Result Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_composition_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Composition Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Composition Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_map_site_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Map Site Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Map Site Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_total_incidents": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Total Incidents"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Incidents": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_total_rounds": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Total Rounds"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Rounds": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_total_result_eligible": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Total Result Eligible"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Result Eligible": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "map_coverage.coverage_total_composition_eligible": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Map Coverage",
+			          "ConceptualProperty": "Coverage Total Composition Eligible"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Composition Eligible": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Team": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.side": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Side"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Side": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team_total_wins": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team Total Wins"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Wins": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team_total_losses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team Total Losses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Losses": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team_win_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team Win Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Win Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team_total_observations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team Total Observations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Observations": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "teams.team_total_excluded": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Teams",
+			          "ConceptualProperty": "Team Total Excluded"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Excluded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.side": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Side"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Side": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Operator": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_total_observations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Total Observations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Observations": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_win_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Win Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Win Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_total_excluded": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Total Excluded"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Excluded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_pick_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Pick Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pick Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_total_wins": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Total Wins"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Wins": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "operators.operator_total_losses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Operators",
+			          "ConceptualProperty": "Operator Total Losses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Losses": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.side": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Side"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Side": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.map": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Map"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Map": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.site": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Site"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Site": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.composition_win_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Composition Win Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Win Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.composition_total_observations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Composition Total Observations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Observations": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.composition_total_wins": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Composition Total Wins"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Wins": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.composition_total_losses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Composition Total Losses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Losses": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.composition_total_excluded": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Composition Total Excluded"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Excluded": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "compositions.operators": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Compositions",
+			          "ConceptualProperty": "Operators"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Operators": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

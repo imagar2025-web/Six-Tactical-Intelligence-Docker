@@ -1,0 +1,147 @@
+{
+  "name": "Six Tactical Intelligence",
+  "dataColors": [
+    "#E5B636",
+    "#679FCB",
+    "#55B6A3",
+    "#C07E63",
+    "#B6A0D4",
+    "#8795A8"
+  ],
+  "background": "#101319",
+  "foreground": "#F4F4F5",
+  "tableAccent": "#E5B636",
+  "good": "#55B6A3",
+  "neutral": "#E5B636",
+  "bad": "#CE706B",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#F4F4F5"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F4F4F5"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E5B636"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F4F4F5"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1C212B"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F4F4F5"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#313847"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#101319"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#101319"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E5B636"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1C212B"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#F4F4F5"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1C212B"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#F4F4F5"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#222936"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "total": [
+          {
+            "totals": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+table Compositions
+	lineageTag: b17a4aa4-0067-5d1b-8c53-a6c7c16da3b2
+
+	/// Total Observations
+	measure 'Composition Total Observations' = SUM(Compositions[Observations])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 16fa357a-3ab5-4976-8840-63578a1f2985
+
+	/// Total Wins
+	measure 'Composition Total Wins' = SUM(Compositions[Wins])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 17972590-ab27-41ca-a557-2bd3a31d6b7c
+
+	/// Total Losses
+	measure 'Composition Total Losses' = SUM(Compositions[Losses])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: e53fafe1-fb36-40c2-95eb-b5cacb20628e
+
+	/// Total Excluded
+	measure 'Composition Total Excluded' = [Composition Total Observations] - [Composition Total Wins] - [Composition Total Losses]
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 00b849f3-d030-45df-9d01-c5a094fa9462
+
+	/// Wins / (wins + losses); excludes unknown outcomes. Never averages row rates.
+	measure 'Composition Win Rate' = DIVIDE([Composition Total Wins], [Composition Total Wins] + [Composition Total Losses])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: 361131c2-c088-4143-a35d-320d5ba18ca9
+
+	column Side
+		dataType: string
+		lineageTag: 04edbb0e-5eca-470d-ae39-060e3ebc2b69
+		summarizeBy: none
+		sourceColumn: lado
+
+	column 'Map ID'
+		dataType: string
+		isHidden
+		lineageTag: 4fc2fb7a-7d05-4f44-b4f0-760b896afd4d
+		summarizeBy: none
+		sourceColumn: mapa_id
+
+	column Map
+		dataType: string
+		lineageTag: 4f5a0c59-541a-4c16-b308-32d719dda896
+		summarizeBy: none
+		sourceColumn: mapa
+
+	column Site
+		dataType: string
+		lineageTag: 1af20c44-d65c-4ee1-921b-5dba2a163aac
+		summarizeBy: none
+		sourceColumn: site
+
+	column 'Operator IDs'
+		dataType: string
+		isHidden
+		lineageTag: 56fbed70-7ead-4b27-99eb-4881193a3a5c
+		summarizeBy: none
+		sourceColumn: operadores
+
+	column Observations
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8b05e11d-34bd-4b28-8171-44dc963fb295
+		summarizeBy: none
+		sourceColumn: observaciones
+
+	column Wins
+		dataType: int64
+		formatString: #,0
+		lineageTag: 52b91355-8371-44f6-ab91-10d44c662d1b
+		summarizeBy: none
+		sourceColumn: victorias
+
+	column Losses
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9f36250f-4cf8-4b20-bac0-dcf4301330e0
+		summarizeBy: none
+		sourceColumn: derrotas
+
+	column 'Source Win Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: be175221-6c3a-451c-b007-7d9da7513008
+		summarizeBy: none
+		sourceColumn: win_rate
+
+	column Operators
+		dataType: string
+		lineageTag: e59336ed-ab78-41fc-9f00-ce48bb8b64a7
+		summarizeBy: none
+		sourceColumn: nombres_operadores
+
+	partition Compositions = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:15432", "six_tactical", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT lado,mapa_id,mapa,site,operadores::text AS operadores,observaciones,victorias,derrotas,win_rate,nombres_operadores::text AS nombres_operadores FROM bi.dashboard_03", null, [EnableFolding=true])
+				in
+				    Data
+

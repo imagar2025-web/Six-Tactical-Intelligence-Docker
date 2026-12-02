@@ -1,0 +1,90 @@
+table Teams
+	lineageTag: dd2defa1-db29-51e7-9e99-eefa765c1d01
+
+	/// Total Observations
+	measure 'Team Total Observations' = SUM(Teams[Observations])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: aa1bb23a-f01f-4f89-be30-b7f8e8c0b909
+
+	/// Total Wins
+	measure 'Team Total Wins' = SUM(Teams[Wins])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 2a4becfd-1d38-4bbf-a459-ad09ab4ef8a3
+
+	/// Total Losses
+	measure 'Team Total Losses' = SUM(Teams[Losses])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 34911793-c134-4fab-918c-35fe0a0c0881
+
+	/// Total Excluded
+	measure 'Team Total Excluded' = SUM(Teams[Excluded])
+		formatString: #,0
+		displayFolder: Metrics
+		lineageTag: 1f47a3f8-6690-49d0-ad85-6ea7c9035fc6
+
+	/// Wins / (wins + losses); excludes unknown outcomes. Never averages row rates.
+	measure 'Team Win Rate' = DIVIDE([Team Total Wins], [Team Total Wins] + [Team Total Losses])
+		formatString: 0.0%
+		displayFolder: Metrics
+		lineageTag: 15a5a9c0-8c96-48ab-9273-0b0eb40ee737
+
+	column Team
+		dataType: string
+		lineageTag: d4cf2d22-13f6-455f-aa26-1ededcb5487c
+		summarizeBy: none
+		sourceColumn: equipo
+
+	column Side
+		dataType: string
+		lineageTag: 3dba0fc2-2404-4203-8052-eb6e939efe35
+		summarizeBy: none
+		sourceColumn: lado
+
+	column Observations
+		dataType: int64
+		formatString: #,0
+		lineageTag: d7fd9902-88ba-4cfd-b8b5-d1b189e7031e
+		summarizeBy: none
+		sourceColumn: observaciones
+
+	column Wins
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2bb54acd-4c48-475b-9dd0-b0e43909db62
+		summarizeBy: none
+		sourceColumn: victorias
+
+	column Losses
+		dataType: int64
+		formatString: #,0
+		lineageTag: 175e77f4-cd9c-46f4-935d-f6109908a2bf
+		summarizeBy: none
+		sourceColumn: derrotas
+
+	column Excluded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 620454d2-2578-4900-99e4-2de5a0b045bf
+		summarizeBy: none
+		sourceColumn: excluidas
+
+	column 'Source Win Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: f5ba370c-04db-479b-bf53-3c28d09ee26b
+		summarizeBy: none
+		sourceColumn: win_rate
+
+	partition Teams = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:15432", "six_tactical", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT equipo,lado,observaciones,victorias,derrotas,excluidas,win_rate FROM bi.dashboard_05", null, [EnableFolding=true])
+				in
+				    Data
+
