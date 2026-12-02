@@ -1,0 +1,9 @@
+# D07 — Decisiones
+
+Las consultas se conservan en archivos SQL individuales, extraídos de la celda original con [extraer_consultas.py](../../scripts/gold/extraer_consultas.py). Solo se sustituyen los prefijos de catálogo por los nombres de vistas temporales `silver_` y `gold_`. [Gold.scala](../../scripts/gold/Gold.scala) ejecuta las consultas con `spark.sql`, sin traducción adicional a la API DataFrame. El extractor ejecuta la celda de consultas del notebook local; debe utilizarse únicamente con una fuente revisada y confiable.
+
+El notebook Databricks crea vistas sobre Silver que reflejan cambios posteriores. La edición Docker materializa tablas Delta por ruta mediante escritura completa `overwrite`; las nuevas versiones sustituyen lógicamente el resultado anterior, pero no se ejecuta VACUUM ni se eliminan archivos históricos. Se comprueban los destinos y los esquemas antes de escribir; un destino existente que no sea Delta o tenga esquema incompatible detiene la aplicación. La primera ejecución encontró Gold vacío.
+
+Se exige una versión Delta por cada una de las siete entradas Silver. Las versiones deben corresponder a una ejecución Silver completa y no deben producirse escrituras concurrentes de Silver o Gold durante la selección y ejecución. El control de exclusión es operativo, no un bloqueo distribuido: el versionado asegura la lectura repetible de cada tabla, pero no demuestra por sí solo que siete versiones pertenezcan a una misma ejecución. D08 deberá coordinar esta selección. Cada destino Gold se confirma por separado; un fallo intermedio deja una mezcla de versiones y requiere repetir toda la ejecución.
+
+La compilación utiliza el compilador Scala y los JAR de Spark de la imagen existente, siguiendo D06. No se reconstruyó la imagen ni se incorporó sbt o dependencias. El directorio temporal del JAR se conserva durante la sesión del contenedor; la etiqueta de imagen no está fijada por digest.

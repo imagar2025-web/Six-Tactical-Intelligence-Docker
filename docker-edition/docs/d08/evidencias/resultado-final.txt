@@ -1,0 +1,23 @@
+ partidas | rondas | mapas | equipos | composiciones_validas 
+----------+--------+-------+---------+-----------------------
+        2 |      3 |     1 |       2 |                     4
+(1 row)
+
+   mapa_id    |  mapa   | rondas | aptas_resultados | aptas_composiciones | aptas_mapa_zona | incidencias 
+--------------+---------+--------+------------------+---------------------+-----------------+-------------
+ 413779563590 | BankY10 |      3 |                2 |                   2 |               2 |           4
+(1 row)
+
+                id                | version_bronze |  estado   |                                                                                                                                                                                                                                                                                                                              versiones                                                                                                                                                                                                                                                                                                                               
+----------------------------------+----------------+-----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 4612fe37240d46518c11a81ce4d0620a |              2 | PUBLICADO | {"gold/dim_lado": 2, "gold/dim_mapa": 2, "gold/dim_zona": 2, "silver/rondas": 4, "silver/eventos": 4, "gold/dim_equipo": 2, "gold/fact_ronda": 2, "silver/partidas": 4, "gold/dim_partida": 2, "gold/dim_operador": 2, "gold/mart_equipos": 2, "bronze/replays_raw": 2, "gold/mart_operadores": 2, "silver/equipos_ronda": 4, "gold/fact_ronda_equipo": 2, "silver/jugadores_ronda": 4, "gold/fact_jugador_ronda": 2, "gold/mart_composiciones": 2, "silver/incidencias_calidad": 4, "gold/fact_composicion_ronda": 2, "gold/mart_cobertura_calidad": 2, "gold/mart_composiciones_mapa": 2, "gold/mart_composiciones_zona": 2, "silver/metadatos_partida_replay": 4}
+ 623f9b6c2c8a41db95ea5aca9de80cfe |              3 | PUBLICADO | {"gold/dim_lado": 3, "gold/dim_mapa": 3, "gold/dim_zona": 3, "silver/rondas": 5, "silver/eventos": 5, "gold/dim_equipo": 3, "gold/fact_ronda": 3, "silver/partidas": 5, "gold/dim_partida": 3, "gold/dim_operador": 3, "gold/mart_equipos": 3, "bronze/replays_raw": 3, "gold/mart_operadores": 3, "silver/equipos_ronda": 5, "gold/fact_ronda_equipo": 3, "silver/jugadores_ronda": 5, "gold/fact_jugador_ronda": 3, "gold/mart_composiciones": 3, "silver/incidencias_calidad": 5, "gold/fact_composicion_ronda": 3, "gold/mart_cobertura_calidad": 3, "gold/mart_composiciones_mapa": 3, "gold/mart_composiciones_zona": 3, "silver/metadatos_partida_replay": 5}
+(2 rows)
+
+                            sha256_rec                            | extraccion |   bronze   |   silver   |    gold    | publicacion | error 
+------------------------------------------------------------------+------------+------------+------------+------------+-------------+-------
+ 5f3d8ebc3221555cece77e381a35f32bcbe7f529b2738b293a5ccad481abd1a6 | PROCESADO  | CONFIRMADO | COMPLETADO | COMPLETADO | PUBLICADO   | 
+ 7a8e209f4788b2c36a2ed5b4f80a073cb5dfc5882ee7ea94eef5722edad6b6c5 | PROCESADO  | CONFIRMADO | COMPLETADO | COMPLETADO | PUBLICADO   | 
+ beef844ab81ea4b3e0de0301c99e7b0625a6c0fb4d65e929e6c9f9db47d3398e | PROCESADO  | CONFIRMADO | COMPLETADO | COMPLETADO | PUBLICADO   | 
+(3 rows)
+
