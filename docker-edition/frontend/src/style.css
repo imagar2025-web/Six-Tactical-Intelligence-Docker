@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { background:#101319; color:#e7eaf0; font-family:Inter,system-ui,sans-serif; }
+button { cursor:pointer; }
+.panel { @apply rounded-xl border border-slate-700/60 bg-surface p-5; }
+.eyebrow { @apply text-xs uppercase tracking-[0.18em] text-slate-400; }
+.navlink { @apply block rounded-lg px-4 py-3 text-sm text-slate-400 hover:bg-slate-800 hover:text-white; }
+.router-link-exact-active { @apply bg-slate-800 text-gold; }
+th { @apply text-left text-xs font-medium uppercase tracking-wide text-slate-400; }
+td { @apply border-t border-slate-700/50 py-3 text-sm; }
