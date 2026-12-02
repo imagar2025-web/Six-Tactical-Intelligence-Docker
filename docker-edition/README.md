@@ -103,4 +103,8 @@ En D09, `d09_r04.rec` llegó a publicación PostgreSQL. Los indicadores pasaron 
 - [Calidad, seguridad y fiabilidad](docs/FIABILIDAD.md): garantías y límites.
 - [Evidencias y roadmap](docs/EVIDENCIAS_ROADMAP.md): resultados, pendientes y evoluciones posibles.
 - [Validaciones D05](docs/d05/VALIDATION.md), [D06](docs/d06/VALIDATION.md), [D07](docs/d07/VALIDATION.md), [D08](docs/d08/VALIDATION.md), [D09](docs/d09/VALIDATION.md).
-- [Estado del proyecto](STATUS.md) y [continuidad](docs/handoff/LATEST.md).
+- [Demostración reproducible](docs/DEMOSTRACION.md) y [protocolo de pruebas](docs/PRUEBA_REPRODUCIBLE.md).
+
+## Demostración integral comunicada
+
+El 2 de diciembre de 2026 se observó desde la interfaz web una carga que incrementó los indicadores de 2 a 3 partidas, 4 a 5 rondas, 1 a 2 mapas, 2 a 4 equipos y 6 a 8 composiciones válidas. Las cinco páginas Power BI se abrieron con datos reales mediante DirectQuery. El procesamiento integral observado fue de aproximadamente 5–6 minutos; no es un benchmark. La ausencia de refresco manual no se confirmó expresamente. Detalles y límites en [el protocolo](docs/PRUEBA_REPRODUCIBLE.md).
